@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate shell scripts
+        run: |
+          bash -n install.sh
+          bash -n bin/pi-browser-use-live-chrome
+          bash -n bin/pi-browser-takeover
+          bash -n bin/pi-browser-return
+
+      - name: Validate JavaScript and backend syntax
+        run: |
+          node --check browser-task-learner/server.mjs
+          node --check chrome-extension/background.js
+          node --check chrome-extension/content-script.js
+          node --check chrome-extension/sidepanel.js
+
+      - name: Validate Chrome extension manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = Path("chrome-extension/manifest.json")
+          data = json.loads(manifest.read_text())
+          assert data["manifest_version"] == 3
+          assert "background" in data
+          assert "side_panel" in data
+          print("manifest ok")
+          PY
+
+      - name: Validate installer help output
+        run: |
+          ./install.sh --help >/tmp/browser-autonomous-help.txt
+          grep -q -- "--pi" /tmp/browser-autonomous-help.txt
+
