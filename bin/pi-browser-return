@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+state_file="${HOME}/.pi/browser-control-state.json"
+mkdir -p "$(dirname "$state_file")"
+printf '{\n  "mode": "agent"\n}\n' > "$state_file"
+printf 'Browser control: agent\n'

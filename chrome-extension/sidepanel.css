@@ -1,0 +1,115 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f4ea;
+  --fg: #1e1d1a;
+  --muted: #6d6558;
+  --panel: #fffdf7;
+  --line: #d8cfbb;
+  --primary: #0f766e;
+  --accent: #b45309;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f4efe2 0%, #fbf8ef 100%);
+  color: var(--fg);
+  font: 14px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.panel-header h1,
+.steps-header h2 {
+  margin: 0;
+  font: 700 18px/1.1 "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+.panel-header p,
+.tips p,
+.status {
+  color: var(--muted);
+}
+
+.task-name {
+  display: block;
+  margin: 16px 0 12px;
+}
+
+.task-name span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.task-name input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--panel);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.button,
+.linkish {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--fg);
+  cursor: pointer;
+  font: inherit;
+}
+
+.button.primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.button.accent {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.status,
+.tips,
+.steps {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.8);
+}
+
+.steps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.linkish {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+}
+
+#stepsList {
+  margin: 0;
+  padding-left: 18px;
+}
+
+#stepsList li {
+  margin-bottom: 8px;
+}

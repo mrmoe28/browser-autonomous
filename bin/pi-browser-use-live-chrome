@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+chrome_bin="/usr/bin/google-chrome-stable"
+extension_dir="${HOME}/.pi/browser-sidebar-extension"
+profile_dir="${HOME}/.config/google-chrome"
+port="9222"
+args=("$@")
+
+pids="$(pgrep -f '^/opt/google/chrome/chrome($| )' || true)"
+if [[ -n "$pids" ]]; then
+  kill $pids || true
+  for _ in $(seq 1 40); do
+    if pgrep -f '^/opt/google/chrome/chrome($| )' >/dev/null; then
+      sleep 0.25
+    else
+      break
+    fi
+  done
+fi
+
+mkdir -p "${HOME}/.pi"
+DISPLAY="${DISPLAY:-:0}" \
+XAUTHORITY="${XAUTHORITY:-${HOME}/.Xauthority}" \
+"$chrome_bin" \
+  --no-sandbox \
+  --remote-debugging-port="$port" \
+  --user-data-dir="$profile_dir" \
+  --disable-extensions-except="$extension_dir" \
+  --load-extension="$extension_dir" \
+  --no-first-run \
+  --no-default-browser-check \
+  "${args[@]:-about:blank}" >/tmp/pi-live-chrome.log 2>&1 &
+
+disown || true
+printf 'Live Chrome restarted for pi on port %s\n' "$port"

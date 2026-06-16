@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pi Learner</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="panel-header">
+        <h1>Pi Learner</h1>
+        <p>Watch yourself, record the flow, then teach it to pi.</p>
+      </header>
+
+      <label class="task-name">
+        <span>Task name</span>
+        <input id="taskName" type="text" placeholder="e.g. file a weekly report" />
+      </label>
+
+      <section class="controls">
+        <button id="watchBtn" class="button">Watch</button>
+        <button id="recordBtn" class="button primary">Record</button>
+        <button id="learnBtn" class="button accent">Learn</button>
+      </section>
+
+      <section class="status">
+        <div id="statusLine">Idle</div>
+        <div id="countLine">0 recorded steps</div>
+      </section>
+
+      <section class="tips">
+        <p>Password fields are saved as placeholders. Take over manually for secret entry.</p>
+      </section>
+
+      <section class="steps">
+        <div class="steps-header">
+          <h2>Live Steps</h2>
+          <button id="clearBtn" class="linkish">Clear</button>
+        </div>
+        <ol id="stepsList"></ol>
+      </section>
+    </main>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+  </html>

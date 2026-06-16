@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Pi Browser Learner",
+  "version": "0.1.0",
+  "description": "Watch, record, and teach browser workflows to pi.",
+  "permissions": ["storage", "tabs", "sidePanel", "activeTab"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1:8876/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Pi Learner"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
